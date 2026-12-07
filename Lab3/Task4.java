@@ -1,34 +1,33 @@
 package Algos.Lab3;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Queue;
+import java.util.PriorityQueue;
 import java.util.Scanner;
 
 public class Task4 {
-    // Метод: Топологическая сортировка и поиск цикла
-    // Сложность по времени: O(n + m) - обход всех вершин и дуг через очереди входящих степеней
-    // Сложность по памяти: O(n + m) - хранение графа и массива входящих степеней
+    // Метод: Алгоритм Кана с PriorityQueue (детерминированная топологическая сортировка и поиск цикла)
+    // Сложность по времени: O((n + m) * log n)
+    // Сложность по памяти: O(n + m)
 
     public static void solve(int n, List<Integer>[] adj, int[] inDegree) {
-        Queue<Integer> queue = new LinkedList<>();
+        PriorityQueue<Integer> ready = new PriorityQueue<>();
         for (int i = 0; i < n; i++) {
             if (inDegree[i] == 0) {
-                queue.add(i);
+                ready.add(i);
             }
         }
 
         List<Integer> order = new ArrayList<>();
 
-        while (!queue.isEmpty()) {
-            int u = queue.poll();
+        while (!ready.isEmpty()) {
+            int u = ready.poll();
             order.add(u);
 
             for (int v : adj[u]) {
                 inDegree[v]--;
                 if (inDegree[v] == 0) {
-                    queue.add(v);
+                    ready.add(v);
                 }
             }
         }
@@ -47,7 +46,25 @@ public class Task4 {
 
     @SuppressWarnings("unchecked")
     public static void main(String[] args) {
+        String testInput = """
+                4 3 3 0
+                0 1
+                1 2
+                2 3
+                """;
+
+        String testInputNoCycle = """
+                4 3 2 3
+                0 2
+                0 3
+                1 3
+                """;
+
         Scanner scanner = new Scanner(System.in);
+
+        // Scanner scanner = new Scanner(testInput);
+        // Scanner scanner = new Scanner(testInputNoCycle);
+
         if (scanner.hasNextInt()) {
             int n = scanner.nextInt();
             int m = scanner.nextInt();

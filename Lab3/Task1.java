@@ -7,8 +7,8 @@ import java.util.Stack;
 
 public class Task1 {
     // Метод: Поиск в глубину (DFS) и поиск в ширину (BFS)
-    // Сложность по времени: O(h * w) - каждый переход проверяется константное число раз
-    // Сложность по памяти: O(h * w) - память под массивы посещённых клеток, стек и очередь
+    // Сложность по времени: O(h * w)
+    // Сложность по памяти: O(h * w)
 
     private static final int[] DR = {-1, 1, 0, 0};
     private static final int[] DC = {0, 0, -1, 1};
@@ -79,7 +79,19 @@ public class Task1 {
     }
 
     public static void main(String[] args) {
+        String testInput = """
+                4 5
+                ..#..
+                ..#..
+                ....#
+                ...#.
+                0 0 3 2
+                """;
+
         Scanner scanner = new Scanner(System.in);
+
+        // Scanner scanner = new Scanner(testInput);
+
         if (scanner.hasNextInt()) {
             int h = scanner.nextInt();
             int w = scanner.nextInt();
